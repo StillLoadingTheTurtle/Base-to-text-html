@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+  <style>
+    body {
+      background-color: darkblue;
+      color: blue;
+    }
+    .highlight-box {
+      text-color: red;
+      background-color: blue;
+      color: white;
+      padding: 15px;
+    }
+  </style>
+  <head>
+    <base target="_top">
+    <p1>A webpage made by James Dolham. Feel free to use any code from this project</p1>
+  </head>
+  <body style="background-color: darkblue;">
+    <div class="highlight-box">
+      <label for="Base">Enter base to be encoded/decoded from</label><br>
+      <input type="number" max="36" min="2" id="Base" placeholder="Base: 2-36" oninput="inputUpdate(); outputUpdate()"></textarea></br>
+
+      <label for="Input">Enter data to be decoded</label>
+      <label for="Output">Enter data to be encoded</label><br>
+      <input type="text" id="Input" placeholder="Input to output" oninput="inputUpdate()">
+      <input type="text" id="Output" placeholder="Output to input" oninput="outputUpdate()"></br><br>
+      <textarea id="outputDisplay" rows="28" cols="24" readonly></textarea>
+      <textarea id="inputDisplay" rows="28" cols="24" readonly></textarea>
+      <textarea id="tocopy" rows="28" cols="24" placeholder="copy and paste for email/text" readonly></textarea>
+    </div>
+    <script>
+      function inputUpdate(){
+        var base = document.getElementById('Base').value;
+        var inputVal = document.getElementById('Input').value;
+        var displayEl = document.getElementById('outputDisplay');
+        var toCopy = document.getElementById('tocopy');
+        if (typeof inputVal !== 'string') {
+          inputVal = String(inputVal);
+        }
+        if (!inputVal) return '';
+
+        inputVal = inputVal
+          .split('')
+          .map(char => char.charCodeAt(0).toString(base).padStart(4,'0'))
+          .join(',');
+        displayEl.value = inputVal;
+        toCopy.value = ('Base: ' + base + ' Data: ' + inputVal + '        https://script.google.com/macros/s/AKfycbztdTR4XDvGgj4R2OmmQYsjCesV2PC3J1px5opQEz7Mp5_SGwtSpruSuQPHqS0VsS18yw/exec');
+      }
+
+      function outputUpdate(){
+        var base = document.getElementById('Base').value;
+        var outputVal = document.getElementById('Output').value;
+        var outputEl = document.getElementById('inputDisplay');
+        if (!outputVal) return '';
+        outputVal = String(outputVal)
+          .trim()
+          .split(',')
+          .map(code => String.fromCharCode(parseInt(code, base)))
+          .join('');
+        outputEl.value = outputVal;
+      }
+    </script>
+  </body>
+</html>
